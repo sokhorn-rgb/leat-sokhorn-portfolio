@@ -42,6 +42,7 @@ export default function ContactPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const apiBase = (import.meta.env.VITE_API_URL || import.meta.env.VITE_DONATION_API_URL || '').replace(/\/$/, '');
 
   // Fallback brand icons helper if custom icons aren't in portfolioData
   const getIcon = (iconName) => {
@@ -120,7 +121,7 @@ export default function ContactPage() {
     setTimeout(() => setCopiedId(null), 2500);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) {
       addToast(
@@ -134,8 +135,18 @@ export default function ContactPage() {
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const res = await fetch(`${apiBase}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to send message');
+      }
+
       setIsSuccess(true);
       confetti({
         particleCount: 90,
@@ -150,7 +161,17 @@ export default function ContactPage() {
         'success'
       );
       setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 900);
+    } catch (err) {
+      addToast(
+        t({
+          en: err.message || 'Could not send your message. Please try again.',
+          km: 'មិនអាចផ្ញើសាររបស់អ្នកបានទេ។ សូមព្យាយាមម្តងទៀត។'
+        }),
+        'error'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

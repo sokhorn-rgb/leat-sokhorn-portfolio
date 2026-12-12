@@ -1,9 +1,16 @@
 import http from 'node:http';
+import nodemailer from 'nodemailer';
 
 const PORT = Number(process.env.BOT_SERVER_PORT || 8787);
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const CHAT_ID = String(process.env.TELEGRAM_CHAT_ID || '');
 const GROUP_ID = String(process.env.TELEGRAM_GROUP_ID || CHAT_ID);
+const SMTP_HOST = process.env.SMTP_HOST || '';
+const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
+const SMTP_SECURE = String(process.env.SMTP_SECURE || '').toLowerCase() === 'true';
+const SMTP_USER = process.env.SMTP_USER || '';
+const SMTP_PASS = process.env.SMTP_PASS || '';
+const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'sokhornleat168@gmail.com';
 
 // In-memory donation store (ref -> donation object)
 const donations = new Map();
@@ -301,8 +308,64 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && url.pathname === '/api/health') {
     sendJson(res, 200, {
       ok: true,
-      telegramConfigured: Boolean(BOT_TOKEN && (CHAT_ID || GROUP_ID))
+      telegramConfigured: Boolean(BOT_TOKEN && (CHAT_ID || GROUP_ID)),
+      emailConfigured: Boolean(SMTP_HOST && SMTP_USER && SMTP_PASS)
     });
+    return;
+  }
+
+  // Contact form delivery
+  if (req.method === 'POST' && url.pathname === '/api/contact') {
+    if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
+      sendJson(res, 503, {
+        error: 'Email delivery is not configured on the server'
+      });
+      return;
+    }
+
+    try {
+      const body = await readBody(req);
+      const name = String(body.name || '').trim().slice(0, 100);
+      const email = String(body.email || '').trim().slice(0, 180);
+      const subject = String(body.subject || 'Portfolio website message').trim().slice(0, 200);
+      const message = String(body.message || '').trim().slice(0, 5000);
+
+      if (!name || !email || !message) {
+        sendJson(res, 400, { error: 'Name, email, and message are required' });
+        return;
+      }
+
+      const transporter = nodemailer.createTransport({
+        host: SMTP_HOST,
+        port: SMTP_PORT,
+        secure: SMTP_SECURE,
+        auth: {
+          user: SMTP_USER,
+          pass: SMTP_PASS
+        }
+      });
+
+      await transporter.sendMail({
+        from: `"Portfolio Contact" <${SMTP_USER}>`,
+        to: CONTACT_TO_EMAIL,
+        replyTo: email,
+        subject: `[Portfolio] ${subject}`,
+        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+        html: `
+          <h2>New portfolio message</h2>
+          <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
+          <hr>
+          <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
+        `
+      });
+
+      sendJson(res, 200, { ok: true });
+    } catch (err) {
+      console.error('[Contact] Email delivery failed:', err);
+      sendJson(res, 500, { error: 'Failed to send message. Please try again.' });
+    }
     return;
   }
 
