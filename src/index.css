@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-en: 'Onest', sans-serif;
+  --font-km: 'Kantumruy Pro', 'Battambang', sans-serif;
+  --font-sora: 'Sora', sans-serif;
+}
+
+:root {
+  --font-sans: 'Onest', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-khmer: 'Kantumruy Pro', 'Battambang', 'Segoe UI', Tahoma, sans-serif;
+  --font-sora: 'Sora', sans-serif;
+
+  /* Light Theme Variables */
+  --background: #f5f5f4;
+  --foreground: #171717;
+  --card: #fafaf9;
+  --card-foreground: #171717;
+  --card-hover: #f0eeec;
+  --popover: #fafaf9;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #fafaf9;
+  --secondary: #e7e5e4;
+  --secondary-foreground: #171717;
+  --muted: #e7e5e4;
+  --muted-foreground: #525252;
+  --border: #d6d3d1;
+  --input: #e7e5e4;
+  --ring: #a8a29e;
+  --radius: 1rem;
+}
+
+.dark {
+  /* Dark Theme Variables (Ayman Ismail Obsidian Exact) */
+  --background: #0b0e14;
+  --foreground: #ffffffeb;
+  --card: #12151c;
+  --card-foreground: #ffffffeb;
+  --card-hover: #171b24;
+  --popover: #151921;
+  --popover-foreground: #ffffffeb;
+  --primary: #fffffff2;
+  --primary-foreground: #0b0e14;
+  --secondary: rgba(255, 255, 255, 0.08);
+  --secondary-foreground: #ffffffde;
+  --muted: #181c24;
+  --muted-foreground: rgba(255, 255, 255, 0.6);
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: rgba(255, 255, 255, 0.25);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Hide Scrollbar Utility */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari, Opera */
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.font-km {
+  font-family: var(--font-khmer);
+}
+
+
+body {
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Glassmorphism */
+.glass-panel {
+  background-color: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageTransitionEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.page-transition-enter {
+  animation: pageTransitionEnter 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-enter {
+    animation: none;
+  }
+}
+
+@keyframes verticalMarquee {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes horizontalMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRightToLeft {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeLeftToRight {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes pulseSoft {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: scale(1.08);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-vertical-marquee {
+  animation: verticalMarquee 22s linear infinite;
+}
+
+.animate-vertical-marquee-smooth {
+  animation: verticalMarquee 55s linear infinite;
+  will-change: transform;
+}
+
+.animate-vertical-marquee-fast {
+  animation: verticalMarquee 15s linear infinite;
+}
+
+.animate-horizontal-marquee {
+  animation: horizontalMarquee 25s linear infinite;
+}
+
+.animate-marquee-right-to-left {
+  animation: marqueeRightToLeft 95s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left-to-right {
+  animation: marqueeLeftToRight 95s linear infinite;
+  will-change: transform;
+}
+
+.animate-career-marquee {
+  animation: marqueeRightToLeft 50s linear infinite;
+  will-change: transform;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2s ease-in-out infinite;
+}
+
+.mask-fade-y {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.pause-hover:hover {
+  animation-play-state: paused !important;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
