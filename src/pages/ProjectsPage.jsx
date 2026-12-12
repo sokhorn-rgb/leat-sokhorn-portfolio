@@ -13,14 +13,14 @@ export default function ProjectsPage({ setSelectedProject }) {
 
   const getImageSrc = (id) => {
     switch (id) {
-      case 'holme-engineering': return '/assets/projects/holme/1.webp';
-      case 'cureway': return '/assets/projects/cureway/1.webp';
-      case 'devaura': return '/assets/projects/devaura/1.webp';
-      case 'portfolio': return '/assets/projects/portfolio/1.webp';
-      case 'select-ai': return '/assets/projects/selectai/1.webp';
-      case 'nexus-social': return '/assets/projects/nexus.webp';
-      case 'multiverse-atlas': return '/assets/projects/multiverse.webp';
-      default: return '/assets/projects/portfolio/1.webp';
+      case 'holme-engineering': return 'assets/projects/holme/1.webp';
+      case 'cureway': return 'assets/projects/cureway/1.webp';
+      case 'devaura': return 'assets/projects/devaura/1.webp';
+      case 'portfolio': return 'assets/projects/portfolio/1.webp';
+      case 'select-ai': return 'assets/projects/selectai/1.webp';
+      case 'nexus-social': return 'assets/projects/nexus.webp';
+      case 'multiverse-atlas': return 'assets/projects/multiverse.webp';
+      default: return 'assets/projects/portfolio/1.webp';
     }
   };
 

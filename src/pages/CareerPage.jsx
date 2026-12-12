@@ -22,11 +22,11 @@ export default function CareerPage() {
   const getCompanyLogo = (job) => {
     if (job.logo) return job.logo;
     switch (job.id) {
-      case 'besterra': return '/assets/aboutme/besterra.webp';
-      case 'ucas-incubator': return '/assets/aboutme/ucas.webp';
-      case 'holme-engineering': return '/assets/aboutme/holme-engineering.webp';
-      case 'merchant-support': return '/assets/aboutme/ABA_Logo.png';
-      case 'aba': return '/assets/aboutme/aba.jpg';
+      case 'besterra': return 'assets/aboutme/besterra.webp';
+      case 'ucas-incubator': return 'assets/aboutme/ucas.webp';
+      case 'holme-engineering': return 'assets/aboutme/holme-engineering.webp';
+      case 'merchant-support': return 'assets/aboutme/ABA_Logo.png';
+      case 'aba': return 'assets/aboutme/aba.jpg';
       default: return null;
     }
   };

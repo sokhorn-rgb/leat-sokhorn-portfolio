@@ -30,13 +30,13 @@ export default function HomePage({ setActiveTab, setSelectedProject, setSelected
 
   // 6 Authentic Profile Photos (khorn1 to khorn6)
   const khornPhotos = [
-    '/assets/images/khorn1.jpg',
-    '/assets/images/khorn.jpg',
-    '/assets/images/khorn2.jpg',
-    '/assets/images/khorn3.jpg',
-    '/assets/images/khorn4.jpg',
-    '/assets/images/khorn5.jpg',
-    '/assets/images/khorn6.jpg'
+    'assets/images/khorn1.jpg',
+    'assets/images/khorn.jpg',
+    'assets/images/khorn2.jpg',
+    'assets/images/khorn3.jpg',
+    'assets/images/khorn4.jpg',
+    'assets/images/khorn5.jpg',
+    'assets/images/khorn6.jpg'
   ];
 
   const [photoIndex, setPhotoIndex] = useState(0);
@@ -129,12 +129,12 @@ export default function HomePage({ setActiveTab, setSelectedProject, setSelected
   const loopRow2 = [...row2Skills, ...row2Skills, ...row2Skills, ...row2Skills];
 
   const projectMockups = [
-    { id: 'portfolio', title: 'Portfolio', img: '/assets/projects/portfolio/1.webp' },
-    { id: 'cureway', title: 'CureWay', img: '/assets/projects/cureway/1.webp' },
-    { id: 'multiverse-atlas', title: 'Multiverse Atlas', img: '/assets/projects/multiverse.webp' },
-    { id: 'devaura', title: 'DevAura', img: '/assets/projects/devaura/1.webp' },
-    { id: 'holme-engineering', title: 'HOLME Engineering', img: '/assets/projects/holme/1.webp' },
-    { id: 'select-ai', title: 'Select AI', img: '/assets/projects/selectai/1.webp' }
+    { id: 'portfolio', title: 'Portfolio', img: 'assets/projects/portfolio/1.webp' },
+    { id: 'cureway', title: 'CureWay', img: 'assets/projects/cureway/1.webp' },
+    { id: 'multiverse-atlas', title: 'Multiverse Atlas', img: 'assets/projects/multiverse.webp' },
+    { id: 'devaura', title: 'DevAura', img: 'assets/projects/devaura/1.webp' },
+    { id: 'holme-engineering', title: 'HOLME Engineering', img: 'assets/projects/holme/1.webp' },
+    { id: 'select-ai', title: 'Select AI', img: 'assets/projects/selectai/1.webp' }
   ];
 
   // Dynamically mapped from portfolioData.career to reflect current experiences (e.g. Tiny Home Hotel)
@@ -255,7 +255,7 @@ export default function HomePage({ setActiveTab, setSelectedProject, setSelected
                       src={m.img}
                       alt={m.title}
                       className="w-full h-full object-cover"
-                      onError={(e) => { e.target.src = '/assets/projects/portfolio/1.webp'; }}
+                      onError={(e) => { e.target.src = 'assets/projects/portfolio/1.webp'; }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover/item:opacity-100 transition-opacity flex items-end p-2.5">
                       <span className="text-[11px] font-bold text-white tracking-wide">{m.title}</span>
@@ -338,7 +338,7 @@ export default function HomePage({ setActiveTab, setSelectedProject, setSelected
                   alt={`LEAT Sokhorn ${photoIndex + 1}`}
                   draggable="false"
                   className="w-full h-full object-cover select-none pointer-events-none"
-                  onError={(e) => { e.target.src = '/assets/images/profile.webp'; }}
+                  onError={(e) => { e.target.src = 'assets/images/profile.webp'; }}
                 />
               </div>
 
@@ -437,13 +437,13 @@ export default function HomePage({ setActiveTab, setSelectedProject, setSelected
             {/* Certificates Graphic */}
             <div className="relative w-48 h-32 my-1 flex items-end justify-center">
               <div className="absolute bottom-6 -rotate-12 -translate-x-7 w-22 h-15 rounded-md bg-white p-1 shadow-md border border-neutral-300 overflow-hidden group-hover:-translate-y-1 transition-transform">
-                <img src="/assets/achievements/buildwithai.webp" alt="Cert 1" className="w-full h-full object-cover" />
+                <img src="assets/achievements/buildwithai.webp" alt="Cert 1" className="w-full h-full object-cover" />
               </div>
               <div className="absolute bottom-8 rotate-0 w-24 h-16 rounded-md bg-white p-1 shadow-md border border-neutral-300 overflow-hidden group-hover:-translate-y-2 transition-transform z-10">
-                <img src="/assets/achievements/code2carrer.webp" alt="Cert 2" className="w-full h-full object-cover" />
+                <img src="assets/achievements/code2carrer.webp" alt="Cert 2" className="w-full h-full object-cover" />
               </div>
               <div className="absolute bottom-6 rotate-12 translate-x-7 w-22 h-15 rounded-md bg-white p-1 shadow-md border border-neutral-300 overflow-hidden group-hover:-translate-y-1 transition-transform">
-                <img src="/assets/achievements/howtoenterthefreelanceworkplace.webp" alt="Cert 3" className="w-full h-full object-cover" />
+                <img src="assets/achievements/howtoenterthefreelanceworkplace.webp" alt="Cert 3" className="w-full h-full object-cover" />
               </div>
 
               {/* Folder Pocket */}

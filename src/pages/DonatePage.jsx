@@ -694,7 +694,7 @@ export default function DonatePage() {
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-white p-1.5 border border-border shrink-0 flex items-center justify-center">
                     <img
-                      src="/assets/aboutme/ABA_Logo.png"
+                      src="assets/aboutme/ABA_Logo.png"
                       alt="ABA Bank"
                       className="w-full h-full object-contain"
                       onError={(e) => {

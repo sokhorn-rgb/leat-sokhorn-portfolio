@@ -89,7 +89,7 @@ export default function MobileHeader({ activeTab, setActiveTab }) {
           <div className="flex items-center gap-2.5">
             {!imgError ? (
               <img
-                src="/assets/images/khorn.jpg"
+                src="assets/images/khorn.jpg"
                 alt={t(profile.name)}
                 className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-border/60 object-cover"
                 onError={() => setImgError(true)}
@@ -162,7 +162,7 @@ export default function MobileHeader({ activeTab, setActiveTab }) {
               <div className="flex items-center gap-2.5">
                 {!imgError ? (
                   <img
-                    src="/assets/images/khorn.jpg"
+                    src="assets/images/khorn.jpg"
                     alt={t(profile.name)}
                     className="w-9 h-9 rounded-full border border-border/60 object-cover"
                     onError={() => setImgError(true)}

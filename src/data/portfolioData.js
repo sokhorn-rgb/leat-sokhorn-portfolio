@@ -50,30 +50,30 @@ export const portfolioData = {
   },
 
   skills: [
-    { name: "HTML", category: "frontend", isMain: false, logo: "/assets/skills/html.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
-    { name: "CSS", category: "frontend", isMain: false, logo: "/assets/skills/css.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
-    { name: "Bootstrap", category: "frontend", isMain: false, logo: "/assets/skills/bootstrap.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
-    { name: "TailwindCSS", category: "frontend", isMain: true, logo: "/assets/skills/tailwindcss.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" },
-    { name: "JavaScript", category: "frontend", isMain: true, logo: "/assets/skills/javascript.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-    { name: "React.js", category: "frontend", isMain: true, logo: "/assets/skills/react.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-    { name: "C Program", category: "frontend", isMain: true, logo: "/assets/skills/c.webp", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/C_Programming_Language.svg/1280px-C_Programming_Language.svg.png" },
-    { name: "C++", category: "frontend", isMain: true, logo: "/assets/skills/cplus.webp", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/ISO_C%2B%2B_Logo.svg/330px-ISO_C%2B%2B_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20170928190710" },
-    // { name: "Vite", category: "tools", isMain: false, logo: "/assets/skills/vite.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg" },
-    { name: "Framer Motion", category: "frontend", isMain: false, logo: "/assets/skills/framer-motion.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/framermotion/framermotion-original.svg" },
-    { name: "Python", category: "backend", isMain: false, logo: "/assets/skills/ai.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
-    { name: "PHP", category: "backend", isMain: true, logo: "/assets/skills/php.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" },
-    { name: "Laravel", category: "backend", isMain: true, logo: "/assets/skills/laravel.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" },
-    { name: "C#", category: "backend", isMain: true, logo: "/assets/skills/csharp.svg", icon: "https://www.svgrepo.com/show/452184/csharp.svg" },
-    { name: "Django", category: "backend", isMain: false, logo: "/assets/skills/django.svg", icon: "https://www.svgrepo.com/show/373554/django.svg" },
-    { name: "Oracle", category: "database", isMain: true, logo: "/assets/skills/oracle.svg", icon: "https://www.svgrepo.com/show/355152/oracle.svg" },
-    { name: "MySql", category: "database", isMain: true, logo: "/assets/skills/mysql.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
-    { name: "SQL Server", category: "database", isMain: false, logo: "/assets/skills/sql.svg", icon: "https://www.svgrepo.com/show/374093/sql.svg" },
-    { name: "SQL Lite", category: "database", isMain: false, logo: "/assets/skills/sqllite.svg", icon: "https://www.svgrepo.com/show/374094/sqlite.svg" },
-    // { name: "Docker", category: "tools", isMain: false, logo: "/assets/skills/docker.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
-    // { name: "AI", category: "tools", isMain: true, logo: "/assets/skills/ai.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
-    // { name: "Npm", category: "tools", isMain: false, logo: "/assets/skills/npm.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg" },
-    { name: "Figma", category: "tools", isMain: false, logo: "/assets/skills/figma.svg", icon: "https://www.svgrepo.com/show/448222/figma.svg" },
-    { name: "Github", category: "tools", isMain: true, logo: "/assets/skills/github.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
+    { name: "HTML", category: "frontend", isMain: false, logo: "assets/skills/html.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
+    { name: "CSS", category: "frontend", isMain: false, logo: "assets/skills/css.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
+    { name: "Bootstrap", category: "frontend", isMain: false, logo: "assets/skills/bootstrap.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
+    { name: "TailwindCSS", category: "frontend", isMain: true, logo: "assets/skills/tailwindcss.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" },
+    { name: "JavaScript", category: "frontend", isMain: true, logo: "assets/skills/javascript.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+    { name: "React.js", category: "frontend", isMain: true, logo: "assets/skills/react.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+    { name: "C Program", category: "frontend", isMain: true, logo: "assets/skills/c.webp", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/C_Programming_Language.svg/1280px-C_Programming_Language.svg.png" },
+    { name: "C++", category: "frontend", isMain: true, logo: "assets/skills/cplus.webp", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/ISO_C%2B%2B_Logo.svg/330px-ISO_C%2B%2B_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20170928190710" },
+    // { name: "Vite", category: "tools", isMain: false, logo: "assets/skills/vite.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg" },
+    { name: "Framer Motion", category: "frontend", isMain: false, logo: "assets/skills/framer-motion.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/framermotion/framermotion-original.svg" },
+    { name: "Python", category: "backend", isMain: false, logo: "assets/skills/ai.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+    { name: "PHP", category: "backend", isMain: true, logo: "assets/skills/php.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" },
+    { name: "Laravel", category: "backend", isMain: true, logo: "assets/skills/laravel.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" },
+    { name: "C#", category: "backend", isMain: true, logo: "assets/skills/csharp.svg", icon: "https://www.svgrepo.com/show/452184/csharp.svg" },
+    { name: "Django", category: "backend", isMain: false, logo: "assets/skills/django.svg", icon: "https://www.svgrepo.com/show/373554/django.svg" },
+    { name: "Oracle", category: "database", isMain: true, logo: "assets/skills/oracle.svg", icon: "https://www.svgrepo.com/show/355152/oracle.svg" },
+    { name: "MySql", category: "database", isMain: true, logo: "assets/skills/mysql.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
+    { name: "SQL Server", category: "database", isMain: false, logo: "assets/skills/sql.svg", icon: "https://www.svgrepo.com/show/374093/sql.svg" },
+    { name: "SQL Lite", category: "database", isMain: false, logo: "assets/skills/sqllite.svg", icon: "https://www.svgrepo.com/show/374094/sqlite.svg" },
+    // { name: "Docker", category: "tools", isMain: false, logo: "assets/skills/docker.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
+    // { name: "AI", category: "tools", isMain: true, logo: "assets/skills/ai.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+    // { name: "Npm", category: "tools", isMain: false, logo: "assets/skills/npm.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg" },
+    { name: "Figma", category: "tools", isMain: false, logo: "assets/skills/figma.svg", icon: "https://www.svgrepo.com/show/448222/figma.svg" },
+    { name: "Github", category: "tools", isMain: true, logo: "assets/skills/github.svg", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
   ],
 
   projects: [
@@ -113,7 +113,7 @@ export const portfolioData = {
       },
       liveUrl: "https://www.holme-engineering.com/",
       githubUrl: "https://github.com/aymanbismail",
-      image: "/assets/projects/holme/1.webp"
+      image: "assets/projects/holme/1.webp"
     },
     {
       id: "cureway",
@@ -151,7 +151,7 @@ export const portfolioData = {
       },
       liveUrl: "https://cureway.demo",
       githubUrl: "https://github.com/aymanbismail",
-      image: "/assets/projects/cureway/1.webp"
+      image: "assets/projects/cureway/1.webp"
     },
     {
       id: "devaura",
@@ -189,7 +189,7 @@ export const portfolioData = {
       },
       liveUrl: "https://devaura.dev",
       githubUrl: "https://github.com/aymanbismail",
-      image: "/assets/projects/devaura/1.webp"
+      image: "assets/projects/devaura/1.webp"
     },
     {
       id: "portfolio",
@@ -225,7 +225,7 @@ export const portfolioData = {
       },
       liveUrl: "https://www.aymanismail.com",
       githubUrl: "https://github.com/aymanbismail",
-      image: "/assets/projects/portfolio/1.webp"
+      image: "assets/projects/portfolio/1.webp"
     },
     {
       id: "select-ai",
@@ -259,7 +259,7 @@ export const portfolioData = {
       },
       liveUrl: "https://selectai.demo",
       githubUrl: "https://github.com/aymanbismail",
-      image: "/assets/projects/selectai/1.webp"
+      image: "assets/projects/selectai/1.webp"
     },
     {
       id: "nexus-social",
@@ -293,7 +293,7 @@ export const portfolioData = {
       },
       liveUrl: "https://nexus.demo",
       githubUrl: "https://github.com/aymanbismail",
-      image: "/assets/projects/nexus.webp"
+      image: "assets/projects/nexus.webp"
     },
     {
       id: "multiverse-atlas",
@@ -323,7 +323,7 @@ export const portfolioData = {
       },
       liveUrl: "https://multiverse.demo",
       githubUrl: "https://github.com/aymanbismail",
-      image: "/assets/projects/multiverse.webp"
+      image: "assets/projects/multiverse.webp"
     }
   ],
 
@@ -335,7 +335,7 @@ export const portfolioData = {
         km: "មន្ត្រីគាំទ្រពាណិជ្ជករ"
       },
       company: "ABA Bank",
-      logo: "/assets/aboutme/aba.jpg",
+      logo: "assets/aboutme/aba.jpg",
       location: {
         en: "Siem Reap, Cambodia",
         km: "ខេត្តសៀមរាប, ប្រទេសកម្ពុជា"
@@ -373,7 +373,7 @@ export const portfolioData = {
         km: "បុគ្គលិកផ្នែកសេវាកម្ម"
       },
       company: "River Square 24 Restaurant",
-      logo: "/assets/aboutme/riversquare24.jpg",
+      logo: "assets/aboutme/riversquare24.jpg",
       location: {
         en: "Siem Reap, Cambodia",
         km: "ខេត្តសៀមរាប, ប្រទេសកម្ពុជា"
@@ -411,7 +411,7 @@ export const portfolioData = {
         km: "អ្នកទទួលភ្ញៀវ និងផ្នែកបោសសម្អាត"
       },
       company: "Tiny Home Hotel",
-      logo: "/assets/aboutme/tinyhome.jpg",
+      logo: "assets/aboutme/tinyhome.jpg",
       location: {
         en: "Siem Reap, Cambodia",
         km: "ខេត្តសៀមរាប, ប្រទេសកម្ពុជា"
@@ -461,7 +461,7 @@ export const portfolioData = {
         km: "ខេត្តសៀមរាប, ប្រទេសកម្ពុជា"
       },
       gpa: "3.5/4.0",
-      logo: "/assets/aboutme/bbu.avif",
+      logo: "assets/aboutme/bbu.avif",
       project: {
         en: "Graduation project · POS System",
         km: "គម្រោងបញ្ចប់ការសិក្សា · ប្រព័ន្ធគ្រប់គ្រងការលក់"
@@ -483,7 +483,7 @@ export const portfolioData = {
         km: "ខេត្តសៀមរាប, ប្រទេសកម្ពុជា"
       },
       gpa: "85.52%",
-      logo: "/assets/aboutme/angkorchum.png"
+      logo: "assets/aboutme/angkorchum.png"
     }
   ],
 
@@ -499,7 +499,7 @@ export const portfolioData = {
       date: "June 2026",
       category: "professional",
       badge: "certificate",
-      image: "/assets/achievements/howtoenterthefreelanceworkplace.webp",
+      image: "assets/achievements/howtoenterthefreelanceworkplace.webp",
       url: "https://drive.google.com/file/d/17Ha5j5aGonYBkO6kSpOd2-JHxxwG7Lsi/view?usp=drive_link"
     },
     {
@@ -513,7 +513,7 @@ export const portfolioData = {
       date: "May 2026",
       category: "ai",
       badge: "certificate",
-      image: "/assets/achievements/buildwithai.webp",
+      image: "assets/achievements/buildwithai.webp",
       url: "https://drive.google.com/file/d/1ZLvp3nuMbAB4P21ZuRFAxkFnUx78stZe/view?usp=drive_link"
     },
     {
@@ -527,7 +527,7 @@ export const portfolioData = {
       date: "March 2026",
       category: "programming",
       badge: "bootcamp",
-      image: "/assets/achievements/code2carrer.webp",
+      image: "assets/achievements/code2carrer.webp",
       url: "https://drive.google.com/file/d/1kqApeleFFzDPI7P3fSjiHUqHQD8iiq3g/view?usp=sharing"
     },
     {
@@ -541,7 +541,7 @@ export const portfolioData = {
       date: "February 2026",
       category: "programming",
       badge: "internship",
-      image: "/assets/achievements/backend_codecenter.webp",
+      image: "assets/achievements/backend_codecenter.webp",
       url: "https://drive.google.com/file/d/1UpDZZznly5mKrYBlc7u-2pfDyeQakqgy/view?usp=sharing"
     },
     {
@@ -809,12 +809,12 @@ export const portfolioData = {
       accountKhr: "000 000 000",
       bakongId: "sokhorn_leat@aba",
       khqrBasePayload: "",
-      khqrImage: "/assets/images/aba-khqr.jpg",
-      khqrDownloadImage: "/assets/images/LEAT_SOKHORN_ABA_KHQR.jpg",
+      khqrImage: "assets/images/aba-khqr.jpg",
+      khqrDownloadImage: "assets/images/LEAT_SOKHORN_ABA_KHQR.jpg",
       khqrDownloadFilename: "LEAT_SOKHORN_ABA_KHQR.jpg",
       note: {
-        en: "Preview KHQR shown. Add your real Bakong QR string (khqrBasePayload) or drop public/assets/images/aba-khqr.jpg.",
-        km: "កំពុងបង្ហាញ KHQR គំរូ។ សូមបញ្ចូលខ្សែអក្សរ QR ពិត (khqrBasePayload) ឬដាក់រូបភាពនៅ public/assets/images/aba-khqr.jpg។"
+        en: "Preview KHQR shown. Add your real Bakong QR string (khqrBasePayload) or drop publicassets/images/aba-khqr.jpg.",
+        km: "កំពុងបង្ហាញ KHQR គំរូ។ សូមបញ្ចូលខ្សែអក្សរ QR ពិត (khqrBasePayload) ឬដាក់រូបភាពនៅ publicassets/images/aba-khqr.jpg។"
       }
     },
     tiersUsd: [

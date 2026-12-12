@@ -12,10 +12,10 @@ export default function AchievementsPage({ setSelectedCert }) {
 
   const getImageSrc = (id) => {
     switch (id) {
-      case 'efe-freelance': return '/assets/achievements/howtoenterthefreelanceworkplace.webp';
-      case 'build-with-ai': return '/assets/achievements/buildwithai.webp';
-      case 'c2c-frontend': return '/assets/achievements/code2carrer.webp';
-      case 'backend-laravel-shifra': return '/assets/achievements/backend_codecenter.webp';
+      case 'efe-freelance': return 'assets/achievements/howtoenterthefreelanceworkplace.webp';
+      case 'build-with-ai': return 'assets/achievements/buildwithai.webp';
+      case 'c2c-frontend': return 'assets/achievements/code2carrer.webp';
+      case 'backend-laravel-shifra': return 'assets/achievements/backend_codecenter.webp';
       default: return null;
     }
   };
