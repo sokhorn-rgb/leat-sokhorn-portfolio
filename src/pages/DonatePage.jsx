@@ -12,7 +12,6 @@ import {
   ExternalLink,
   Sparkles,
   CheckCircle2,
-  Send,
   Download,
   MessageCircle,
   Target,
@@ -34,10 +33,6 @@ export default function DonatePage() {
   const [qrImgError, setQrImgError] = useState(false);
   const [generatedQrUrl, setGeneratedQrUrl] = useState('');
 
-  const [supporterName, setSupporterName] = useState('');
-  const [supporterMessage, setSupporterMessage] = useState('');
-  const [thankYouSent, setThankYouSent] = useState(false);
-  const [isSendingBot, setIsSendingBot] = useState(false);
   const [pendingVerification, setPendingVerification] = useState(null);
   const [thankYouReceipt, setThankYouReceipt] = useState(null);
   const [listenerOnline, setListenerOnline] = useState(false);
@@ -106,10 +101,7 @@ export default function DonatePage() {
 
       setPendingVerification(null);
       setSupporters((prev) => [entry, ...prev].slice(0, 8));
-      setThankYouSent(true);
       setThankYouReceipt(entry);
-      setSupporterName('');
-      setSupporterMessage('');
 
       confetti({
         particleCount: 95,
@@ -393,73 +385,6 @@ export default function DonatePage() {
     ? donation.telegramUrl
     : `${profile.whatsapp}?text=${slipMessage}`;
 
-  const handleSupportSubmit = async (e) => {
-    e.preventDefault();
-    if (!activeAmount || activeAmount <= 0) {
-      addToast(
-        t({
-          en: 'Please select or enter a valid amount.',
-          km: 'សូមជ្រើសរើស ឬបញ្ចូលចំនួនទឹកប្រាក់ត្រឹមត្រូវ។'
-        }),
-        'error'
-      );
-      return;
-    }
-
-    const payload = {
-      name: supporterName.trim() || t({ en: 'Anonymous Supporter', km: 'អ្នកគាំទ្រអនាមិក' }),
-      amount: formatAmount(activeAmount, currency),
-      currency,
-      message: supporterMessage.trim()
-    };
-
-    setIsSendingBot(true);
-    try {
-      const res = await fetch(`${apiBase}/api/donations`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json().catch(() => ({}));
-
-      if (!res.ok) {
-        throw new Error(data.error || 'Bot verification server unavailable');
-      }
-
-      setPendingVerification({
-        id: Date.now(),
-        ref: data.ref,
-        name: data.name || payload.name,
-        amount: data.amount || payload.amount,
-        message: data.message || payload.message,
-        date: data.date || new Date().toLocaleDateString()
-      });
-
-      addToast(
-        t({
-          en: 'Verification request sent to Telegram Bot! Waiting for confirmation...',
-          km: 'បានផ្ញើសំណើផ្ទៀងផ្ទាត់ទៅ Telegram Bot! កំពុងរង់ចាំការបញ្ជាក់...'
-        }),
-        'info'
-      );
-    } catch (err) {
-      addToast(
-        err.message && err.message.includes('TELEGRAM_BOT_TOKEN')
-          ? t({
-              en: 'Telegram Bot is not configured in .env yet (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID).',
-              km: 'Telegram Bot មិនទាន់បានកំណត់ក្នុង .env នៅឡើយទេ។'
-            })
-          : t({
-              en: 'Telegram Bot server is offline. Run "npm run bot" or send your slip directly.',
-              km: 'Server Telegram Bot មិនទាន់បើកទេ។ សូមដំណើរការ "npm run bot" ឬផ្ញើវិក្កយបត្រដោយផ្ទាល់។'
-            }),
-        'error'
-      );
-    } finally {
-      setIsSendingBot(false);
-    }
-  };
-
   return (
     <div className="space-y-8 animate-fade-in pb-12 text-foreground">
       {/* Page Header */}
@@ -515,9 +440,9 @@ export default function DonatePage() {
         </section>
       )}
 
-      {/* Main Grid: Left (Amount + Note) | Right (ABA / KHQR Card) */}
+      {/* Main Grid: Amount Selection + ABA / KHQR Card */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: Preset Tiers + Encouragement Form */}
+        {/* Left Column: Preset Tiers */}
         <div className="lg:col-span-7 space-y-5">
           {/* Amount Selection Card */}
           <div className="p-6 rounded-3xl bg-card border border-border/80 space-y-4 shadow-xs">
@@ -541,7 +466,6 @@ export default function DonatePage() {
                     onClick={() => {
                       setSelectedAmount(tier.amount);
                       setCustomAmount('');
-                      setThankYouSent(false);
                     }}
                     className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 ${isSelected
                         ? 'bg-primary text-primary-foreground border-primary shadow-md scale-[1.02]'
@@ -578,100 +502,12 @@ export default function DonatePage() {
                 min="1"
                 step={currency === 'KHR' ? '1000' : '1'}
                 value={customAmount}
-                onChange={(e) => {
-                  setCustomAmount(e.target.value);
-                  setThankYouSent(false);
-                }}
+                onChange={(e) => setCustomAmount(e.target.value)}
                 placeholder={currency === 'USD' ? 'e.g. 15' : 'e.g. 50000'}
                 className="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono bg-secondary/60 text-foreground border border-border focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
           </div>
-
-          {/* Supporter Note Form */}
-          <form
-            onSubmit={handleSupportSubmit}
-            className="p-6 rounded-3xl bg-card border border-border/80 space-y-4 shadow-xs"
-          >
-            <div>
-              <h2 className="text-base font-bold">
-                {t({ en: 'Leave an Encouragement Note', km: 'ផ្ញើសារលើកទឹកចិត្ត' })}
-              </h2>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                {t({
-                  en: 'After scanning KHQR or transferring, drop your name & a kind note!',
-                  km: 'បន្ទាប់ពីស្កេន KHQR ឬផ្ទេរប្រាក់រួច សូមទុកឈ្មោះ និងសារលើកទឹកចិត្តរបស់អ្នក!'
-                })}
-              </p>
-            </div>
-
-            {thankYouSent && (
-              <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-2.5 text-xs text-emerald-400">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>
-                  {t({
-                    en: `Thank you! Your ${formatAmount(activeAmount, currency)} support note has been added below.`,
-                    km: `សូមអរគុណ! កំណត់ត្រាគាំទ្រ ${formatAmount(activeAmount, currency)} របស់អ្នកត្រូវបានបន្ថែមខាងក្រោម។`
-                  })}
-                </span>
-              </div>
-            )}
-
-            <input
-              type="text"
-              value={supporterName}
-              onChange={(e) => setSupporterName(e.target.value)}
-              placeholder={t({ en: 'Your Name (optional)', km: 'ឈ្មោះរបស់អ្នក (មិនបង្ខំ)' })}
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-secondary/60 text-foreground border border-border focus:outline-none focus:ring-1 focus:ring-primary"
-            />
-
-            <textarea
-              rows="3"
-              value={supporterMessage}
-              onChange={(e) => setSupporterMessage(e.target.value)}
-              placeholder={t({
-                en: 'Say something nice (optional)...',
-                km: 'សរសេរសារលើកទឹកចិត្ត (មិនបង្ខំ)...'
-              })}
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-secondary/60 text-foreground border border-border focus:outline-none focus:ring-1 focus:ring-primary resize-y"
-            />
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="submit"
-                disabled={isSendingBot}
-                className="bg-primary text-primary-foreground font-semibold px-5 py-2.5 rounded-xl text-xs inline-flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
-              >
-                {isSendingBot ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : (
-                  <Send className="w-3.5 h-3.5" />
-                )}
-                <span>
-                  {isSendingBot
-                    ? t({ en: 'Sending to Telegram Bot...', km: 'កំពុងផ្ញើទៅ Telegram Bot...' })
-                    : t({
-                        en: `I Sent ${formatAmount(activeAmount, currency)} ❤️`,
-                        km: `ខ្ញុំបានផ្ញើ ${formatAmount(activeAmount, currency)} ❤️`
-                      })}
-                </span>
-              </button>
-
-              <a
-                href={slipHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-secondary hover:bg-secondary/80 text-foreground font-semibold px-4 py-2.5 rounded-xl text-xs inline-flex items-center gap-2 border border-border transition-colors"
-              >
-                <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
-                <span>
-                  {donation.telegramUrl
-                    ? t({ en: 'Send Slip on Telegram', km: 'ផ្ញើវិក្កយបត្រតាម Telegram' })
-                    : t({ en: 'Send Slip on WhatsApp', km: 'ផ្ញើវិក្កយបត្រតាម WhatsApp' })}
-                </span>
-              </a>
-            </div>
-          </form>
         </div>
 
         {/* Right Column: ABA Bank / KHQR Standee Card */}
