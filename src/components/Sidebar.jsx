@@ -53,9 +53,9 @@ export default function Sidebar({ activeTab, setActiveTab }) {
           <div className="relative mb-3">
             {!imgError ? (
               <img
-                src="assets/images/khorn.jpg"
+                src="assets/images/brand-logo.jpg"
                 alt={t(profile.name)}
-                className="w-20 h-20 rounded-full object-cover shadow-sm border border-border/40"
+                className="w-20 h-20 rounded-full object-cover bg-white shadow-sm border border-border/40"
                 onError={() => setImgError(true)}
               />
             ) : (
